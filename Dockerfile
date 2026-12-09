@@ -5,7 +5,7 @@
 
 # Сборка. Версия Go — последняя стабильная; минимальная из go.mod
 # проверяется в CI.
-FROM golang:1.27.3-trixie@sha256:af1bfc2614ebb1dbd31af514b78740fd678850e76498762b425ecee4c5c6ea80 AS build
+FROM golang:1.27.4-trixie@sha256:0265811751813d84b20ece57dc7af6c2f9832595c5e8dc3d138f05aca9f9bf28 AS build
 
 WORKDIR /src
 # Не скачивать другую версию Go, даже если go.mod попросит.
@@ -28,7 +28,7 @@ RUN mkdir -p /out/logs
 
 # Запуск: только бинарник, без shell и пакетного менеджера, не от root.
 # В образе есть корневые сертификаты для HTTPS к Bot API.
-FROM gcr.io/distroless/static-debian13:nonroot@sha256:25ac8f0c3b2334a9eb05452266bd4697864a8c8ef0ef71e5e6480d7f92868329
+FROM gcr.io/distroless/static-debian13:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5
 
 WORKDIR /app
 COPY --from=build /out/telegram-bot /app/telegram-bot
